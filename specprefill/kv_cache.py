@@ -112,8 +112,8 @@ class KVCacheManager:
         # handle head count mismatch via repetition (GQA-style)
         if self.draft_num_heads != self.verifier_num_heads:
             repeat_factor = self.verifier_num_heads // self.draft_num_heads
-            k = k.repeat_interleave(repeat_factor, dim=2)
-            v = v.repeat_interleave(repeat_factor, dim=2)
+            k = k.repeat_interleave(repeat_factor, dim=1)
+            v = v.repeat_interleave(repeat_factor, dim=1)
 
         # handle head dim mismatch via projection
         if self.draft_head_dim != self.verifier_head_dim and projection is not None:
