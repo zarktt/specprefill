@@ -21,3 +21,4 @@ results/
 *.pt
 *.bin
 *.safetensors
+setup_history.sh
